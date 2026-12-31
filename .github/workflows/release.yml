@@ -2,6 +2,7 @@ name: Release
 on:
   push:
     tags: ['*']
+  workflow_dispatch: # the button on the Actions page: makes the tag as well
 permissions:
   contents: write
 jobs:
@@ -15,6 +16,10 @@ jobs:
       - run: node node_modules/esbuild/install.js
       - run: npm run check && npm test && npm run build
       - name: The tag, the manifest and the package say the same version
-        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./manifest.json').version")" && test "$GITHUB_REF_NAME" = "$(node -p "require('./package.json').version")"
-      - run: gh release create "$GITHUB_REF_NAME" main.js manifest.json --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          V="$(node -p "require('./manifest.json').version")"
+          test "$V" = "$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then test "$GITHUB_REF_NAME" = "$V"; fi
+          echo "V=$V" >> "$GITHUB_ENV"
+      - run: gh release create "$V" main.js manifest.json --target "$GITHUB_SHA" --title "$V" --generate-notes
         env: { GH_TOKEN: '${{ github.token }}' }

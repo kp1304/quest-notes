@@ -48,4 +48,4 @@ Not synced: Obsidian's own settings and plugins, hidden files, files over 90 MB,
     RUNS=30000 npm test      # random life on three devices with broken connections: no text may get lost
     NC=http://… NCUSER=… NCPASS=… node --experimental-strip-types --test test/nextcloud.test.ts
 
-For a release, raise the version in `manifest.json`, `package.json` and `versions.json`, and push a tag with that number.
+For a release, raise the version in `manifest.json`, `package.json` and `versions.json`, and push a tag with that number. Or press **Run workflow** on the Actions page, under Release: that makes the tag as well.
