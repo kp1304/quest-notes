@@ -1,0 +1,20 @@
+name: Release
+on:
+  push:
+    tags: ['*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/esbuild/install.js
+      - run: npm run check && npm test && npm run build
+      - name: The tag, the manifest and the package say the same version
+        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./manifest.json').version")" && test "$GITHUB_REF_NAME" = "$(node -p "require('./package.json').version")"
+      - run: gh release create "$GITHUB_REF_NAME" main.js manifest.json --title "$GITHUB_REF_NAME" --generate-notes
+        env: { GH_TOKEN: '${{ github.token }}' }

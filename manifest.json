@@ -1,0 +1,10 @@
+{
+  "id": "quest-notes",
+  "name": "Quest Notes",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Keeps your notes the same on every device, through your own Nextcloud. Never overwrites one version with another.",
+  "author": "kp1304",
+  "authorUrl": "https://github.com/kp1304",
+  "isDesktopOnly": false
+}

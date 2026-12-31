@@ -1,0 +1,13 @@
+{
+  "name": "quest-notes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "esbuild src/main.ts --bundle --format=cjs --platform=browser --target=es2020 --external:obsidian --outfile=main.js --log-level=warning",
+    "test": "node --experimental-strip-types --no-warnings --test test/plan.test.ts test/sync.test.ts"
+  },
+  "devDependencies": { "@types/node": "^22", "esbuild": "^0.25.0", "obsidian": "^1.8.7", "typescript": "^5.8.0" }
+}
