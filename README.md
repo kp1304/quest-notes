@@ -6,13 +6,15 @@ An Obsidian plugin that keeps your notes the same on every device, through your 
 
 ## Install
 
-On a computer, close Obsidian and paste this in a terminal. Change the first line to where your notes are.
+On a Mac or Linux, close Obsidian and paste this in a terminal. Change the first line to where your notes are.
 
     V="$HOME/Documents/Obsidian Vault"
-    D="$V/.obsidian/plugins/quest-notes"; mkdir -p "$D"
-    for f in main.js manifest.json; do curl -fL -o "$D/$f" "https://github.com/kp1304/quest-notes/releases/latest/download/$f"; done
+    D="$V/.obsidian/plugins/quest-notes"
+    if [ -d "$V/.obsidian" ]; then mkdir -p "$D"; for f in main.js manifest.json; do curl -fL -o "$D/$f" "https://github.com/kp1304/quest-notes/releases/latest/download/$f"; done; ls -l "$D"; else echo "There is no vault at $V"; fi
 
-On a phone, and to get updates by itself everywhere: in Obsidian install the community plugin **BRAT**, choose **Add beta plugin**, and enter `kp1304/quest-notes`.
+It worked when it lists `main.js` and `manifest.json`.
+
+On Windows or a phone, and to get updates by itself everywhere: in Obsidian install the community plugin **BRAT**, choose **Add beta plugin**, and enter `kp1304/quest-notes`.
 
 Then turn on **Quest Notes** under **Settings**, **Community plugins**.
 
